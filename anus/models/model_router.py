@@ -7,6 +7,7 @@ import logging
 
 from anus.models.base.base_model import BaseModel
 from anus.models.openai_model import OpenAIModel
+from anus.models.ollama_model import OllamaModel
 
 class ModelRouter:
     """
@@ -27,7 +28,8 @@ class ModelRouter:
         """
         self.models: Dict[str, BaseModel] = {}
         self.model_classes: Dict[str, Type[BaseModel]] = {
-            "openai": OpenAIModel
+            "openai": OpenAIModel,
+            "ollama": OllamaModel
         }
         self.default_model_config = default_model_config or {
             "provider": "openai",
